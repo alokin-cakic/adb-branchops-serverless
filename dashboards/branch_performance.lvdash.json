@@ -36,9 +36,8 @@
               }
             ],
             "spec": {
-              "version": 1,
+              "version": 2,
               "widgetType": "table",
-              "allowHTMLByDefault": false,
               "encodings": {
                 "columns": [
                   { "fieldName": "branch_name", "displayName": "Branch" },
@@ -48,7 +47,8 @@
                   { "fieldName": "avg_satisfaction_score", "displayName": "Satisfaction" },
                   { "fieldName": "satisfaction_rank", "displayName": "Rank" }
                 ]
-              }
+              },
+              "frame": { "showTitle": true, "title": "Branch Performance" }
             }
           },
           "position": { "x": 0, "y": 0, "width": 6, "height": 6 }
