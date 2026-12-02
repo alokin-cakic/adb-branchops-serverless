@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    branchops_orchestration:
+      name: "[${bundle.target}] branchops-serverless-orchestration"
+      tags:
+        SecurityControl: Ignore
+        solution: branchops-serverless
+        tier: noncritical
+      tasks:
+        - task_key: refresh_reference_data
+          notebook_task:
+            notebook_path: ../src/jobs/reference_data_refresh.py
+          # No cluster block -> serverless job compute.
+        - task_key: run_branchops_pipeline
+          depends_on:
+            - task_key: refresh_reference_data
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.branchops_pipeline.id}
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?" # once daily, 06:00
+        timezone_id: "Europe/Paris"
+        pause_status: UNPAUSED
+      max_concurrent_runs: 1

@@ -1,0 +1,17 @@
+resources:
+  sql_warehouses:
+    branchops_warehouse:
+      name: "[${bundle.target}] branchops-serverless-bi"
+      cluster_size: "2X-Small"
+      enable_serverless_compute: true
+      warehouse_type: PRO
+      auto_stop_mins: 10
+      min_num_clusters: 1
+      max_num_clusters: 1
+      enable_photon: true
+      tags:
+        custom_tags:
+          - key: SecurityControl
+            value: Ignore
+          - key: solution
+            value: branchops-serverless

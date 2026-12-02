@@ -1,0 +1,24 @@
+resources:
+  pipelines:
+    branchops_pipeline:
+      name: "[${bundle.target}] branchops-serverless-medallion"
+      catalog: nlbdr_noncritical
+      schema: branchops_sl_silver
+      serverless: true
+      photon: true
+      channel: CURRENT
+      continuous: false
+      libraries:
+        - notebook:
+            path: ../src/pipelines/01_bronze_branchops.py
+        - notebook:
+            path: ../src/pipelines/02_silver_branchops.py
+        - notebook:
+            path: ../src/pipelines/03_gold_branch_performance.py
+      configuration:
+        landing_path: "abfss://landing@nlbdrucfcvc55.dfs.core.windows.net/branchops/daily"
+        schema_prefix: "branchops_sl"
+      tags:
+        SecurityControl: Ignore
+        solution: branchops-serverless
+        tier: noncritical

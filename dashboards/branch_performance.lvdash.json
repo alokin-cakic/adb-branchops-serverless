@@ -1,0 +1,59 @@
+{
+  "datasets": [
+    {
+      "name": "ds_branch_performance",
+      "displayName": "Branch Performance",
+      "queryLines": [
+        "SELECT branch_name, city, region, month, avg_footfall, avg_teller_transactions, avg_wait_minutes, avg_transactions_per_staff, avg_satisfaction_score, satisfaction_rank\n",
+        "FROM nlbdr_noncritical.branchops_sl_gold.branch_performance\n",
+        "ORDER BY month DESC, satisfaction_rank ASC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "branch_performance_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_branch_performance",
+                  "fields": [
+                    { "name": "branch_name", "expression": "`branch_name`" },
+                    { "name": "region", "expression": "`region`" },
+                    { "name": "avg_footfall", "expression": "`avg_footfall`" },
+                    { "name": "avg_wait_minutes", "expression": "`avg_wait_minutes`" },
+                    { "name": "avg_satisfaction_score", "expression": "`avg_satisfaction_score`" },
+                    { "name": "satisfaction_rank", "expression": "`satisfaction_rank`" }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "encodings": {
+                "columns": [
+                  { "fieldName": "branch_name", "displayName": "Branch" },
+                  { "fieldName": "region", "displayName": "Region" },
+                  { "fieldName": "avg_footfall", "displayName": "Avg Footfall" },
+                  { "fieldName": "avg_wait_minutes", "displayName": "Avg Wait (min)" },
+                  { "fieldName": "avg_satisfaction_score", "displayName": "Satisfaction" },
+                  { "fieldName": "satisfaction_rank", "displayName": "Rank" }
+                ]
+              }
+            }
+          },
+          "position": { "x": 0, "y": 0, "width": 6, "height": 6 }
+        }
+      ]
+    }
+  ]
+}

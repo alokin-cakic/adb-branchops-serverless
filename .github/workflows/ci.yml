@@ -1,0 +1,47 @@
+name: CI/CD - Branch Ops (Serverless)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  ARM_TENANT_ID: "183860ae-c134-455c-b7a5-02141b37c89e"
+  ARM_SUBSCRIPTION_ID: "5526c981-6ae1-4d76-8d34-1fc378c7e9eb"
+  DATABRICKS_AUTH_TYPE: azure-cli
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.ARM_TENANT_ID }}
+          subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
+      - uses: databricks/setup-cli@main
+      - name: Validate bundle (prod)
+        run: databricks bundle validate -t prod
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.ARM_TENANT_ID }}
+          subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
+      - uses: databricks/setup-cli@main
+      - name: Deploy bundle (prod)
+        run: databricks bundle deploy -t prod
